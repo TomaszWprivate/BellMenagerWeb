@@ -1,0 +1,2918 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "bell_manager_server",
+    "description": "Bell Manager Server API",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "operationId": "me_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "List Users",
+        "operationId": "list_users_users_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Users Users Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Create User",
+        "operationId": "create_user_users_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/users/{user_id}": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get User Endpoint",
+        "operationId": "get_user_endpoint_users__user_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Update User Endpoint",
+        "operationId": "update_user_endpoint_users__user_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Delete User Endpoint",
+        "operationId": "delete_user_endpoint_users__user_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/presets": {
+      "get": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "List Presets",
+        "operationId": "list_presets_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PresetResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Presets Presets Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "Create Preset",
+        "operationId": "create_preset_presets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/presets/{preset_id}": {
+      "get": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "Get Preset Endpoint",
+        "operationId": "get_preset_endpoint_presets__preset_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "preset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Preset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "Replace Preset",
+        "operationId": "replace_preset_presets__preset_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "preset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Preset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "Patch Preset",
+        "operationId": "patch_preset_presets__preset_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "preset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Preset Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "presets"
+        ],
+        "summary": "Delete Preset",
+        "operationId": "delete_preset_presets__preset_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "preset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Preset Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/weekly-assignments": {
+      "get": {
+        "tags": [
+          "weekly-assignments"
+        ],
+        "summary": "Get Weekly Assignments",
+        "operationId": "get_weekly_assignments_weekly_assignments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyAssignmentsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "weekly-assignments"
+        ],
+        "summary": "Update Weekly Assignments",
+        "operationId": "update_weekly_assignments_weekly_assignments_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeeklyAssignmentsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyAssignmentsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/media": {
+      "get": {
+        "tags": [
+          "media"
+        ],
+        "summary": "List Media",
+        "operationId": "list_media_media_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MediaResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Media Media Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Upload Media",
+        "operationId": "upload_media_media_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_media_media_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/media/{media_id}": {
+      "get": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Get Media Endpoint",
+        "operationId": "get_media_endpoint_media__media_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "media_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Media Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Update Media Endpoint",
+        "operationId": "update_media_endpoint_media__media_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "media_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Media Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Delete Media Endpoint",
+        "operationId": "delete_media_endpoint_media__media_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "media_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Media Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/{media_id}/content": {
+      "get": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Stream Media Content",
+        "operationId": "stream_media_content_media__media_id__content_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "media_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Media Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sounds": {
+      "get": {
+        "tags": [
+          "sounds"
+        ],
+        "summary": "List Sounds",
+        "operationId": "list_sounds_sounds_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoundsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/playback": {
+      "post": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Play Sound",
+        "operationId": "play_sound_playback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaybackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaybackResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/volume": {
+      "get": {
+        "tags": [
+          "volume"
+        ],
+        "summary": "Get Volume",
+        "operationId": "get_volume_volume_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "volume"
+        ],
+        "summary": "Update Volume",
+        "operationId": "update_volume_volume_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VolumeUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/scheduler/status": {
+      "get": {
+        "tags": [
+          "scheduler"
+        ],
+        "summary": "Scheduler Status",
+        "operationId": "scheduler_status_scheduler_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchedulerStatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/logs": {
+      "get": {
+        "tags": [
+          "logs"
+        ],
+        "summary": "Get Logs",
+        "operationId": "get_logs_logs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "lines",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Lines"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccessTokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "description": "New JWT access token.",
+            "examples": [
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+            ]
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "description": "Token type for the Authorization header.",
+            "default": "bearer",
+            "examples": [
+              "bearer"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token"
+        ],
+        "title": "AccessTokenResponse",
+        "examples": [
+          {
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+            "token_type": "bearer"
+          }
+        ]
+      },
+      "Body_upload_media_media_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_media_media_post"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Service health status.",
+            "examples": [
+              "ok"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "examples": [
+          {
+            "status": "ok"
+          }
+        ]
+      },
+      "LessonSchema": {
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "title": "Idx",
+            "description": "1-based lesson index within the day.",
+            "examples": [
+              1
+            ]
+          },
+          "start": {
+            "type": "string",
+            "title": "Start",
+            "description": "Lesson start time in HH:MM 24-hour format.",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "title": "End",
+            "description": "Lesson end time in HH:MM 24-hour format.",
+            "examples": [
+              "08:45"
+            ]
+          },
+          "start_sound": {
+            "type": "string",
+            "title": "Start Sound",
+            "description": "Sound played at lesson start: \"default\", \"sine\", or an uploaded media filename.",
+            "default": "default",
+            "examples": [
+              "default"
+            ]
+          },
+          "end_sound": {
+            "type": "string",
+            "title": "End Sound",
+            "description": "Sound played at lesson end: \"default\", \"sine\", or an uploaded media filename.",
+            "default": "default",
+            "examples": [
+              "default"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "idx",
+          "start",
+          "end"
+        ],
+        "title": "LessonSchema",
+        "examples": [
+          {
+            "end": "08:45",
+            "end_sound": "default",
+            "idx": 1,
+            "start": "08:00",
+            "start_sound": "default"
+          }
+        ]
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Username",
+            "description": "Account username.",
+            "examples": [
+              "admin"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Password",
+            "description": "Account password.",
+            "examples": [
+              "admin"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "examples": [
+          {
+            "password": "admin",
+            "username": "admin"
+          }
+        ]
+      },
+      "LogsResponse": {
+        "properties": {
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lines",
+            "description": "Tail of application log lines, most recent last.",
+            "examples": [
+              [
+                "2026-09-14 08:00:00 INFO Bell schedule service started"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines"
+        ],
+        "title": "LogsResponse",
+        "examples": [
+          {
+            "lines": [
+              "2026-09-14 08:00:00 INFO Bell schedule service started",
+              "2026-09-14 08:00:01 INFO Playing bell: Lesson 1 start"
+            ]
+          }
+        ]
+      },
+      "MediaResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Unique media file identifier.",
+            "examples": [
+              "550e8400-e29b-41d4-a716-446655440000"
+            ]
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "description": "Server-generated filename stored on disk.",
+            "examples": [
+              "bell_chime_a1b2c3d4.mp3"
+            ]
+          },
+          "original_name": {
+            "type": "string",
+            "title": "Original Name",
+            "description": "Original upload filename or display name.",
+            "examples": [
+              "Morning bell.mp3"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes",
+            "description": "File size in bytes.",
+            "examples": [
+              524288
+            ]
+          },
+          "trim_start": {
+            "type": "integer",
+            "title": "Trim Start",
+            "description": "Playback start offset in seconds from the beginning of the file.",
+            "examples": [
+              0
+            ]
+          },
+          "trim_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trim End",
+            "description": "Playback end point in seconds; null means play to the end of the file.",
+            "examples": [
+              null
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "When the file was uploaded.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At",
+            "description": "When the file metadata was last updated.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "filename",
+          "original_name",
+          "size_bytes",
+          "trim_start",
+          "trim_end",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "MediaResponse",
+        "examples": [
+          {
+            "created_at": "2026-09-14T08:00:00",
+            "filename": "bell_chime_a1b2c3d4.mp3",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "original_name": "Morning bell.mp3",
+            "size_bytes": 524288,
+            "trim_start": 0,
+            "updated_at": "2026-09-14T08:00:00"
+          }
+        ]
+      },
+      "MediaUpdate": {
+        "properties": {
+          "original_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Name",
+            "description": "User-facing display name for the media file.",
+            "examples": [
+              "Morning bell"
+            ]
+          },
+          "trim_start": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trim Start",
+            "description": "Playback start offset in seconds from the beginning of the file.",
+            "examples": [
+              2
+            ]
+          },
+          "trim_end": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trim End",
+            "description": "Playback end point in seconds; must be greater than trim_start.",
+            "examples": [
+              30
+            ]
+          }
+        },
+        "type": "object",
+        "title": "MediaUpdate",
+        "examples": [
+          {
+            "original_name": "Morning bell",
+            "trim_end": 30,
+            "trim_start": 2
+          }
+        ]
+      },
+      "PlaybackRequest": {
+        "properties": {
+          "sound": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Sound",
+            "description": "Sound to play: builtin id (e.g. \"sine\") or uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "start_offset": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Offset",
+            "description": "Start offset in seconds into the sound (for file playback).",
+            "examples": [
+              0.0
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration",
+            "description": "Playback duration in seconds.",
+            "examples": [
+              2.0
+            ]
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frequency",
+            "description": "Tone frequency in Hz (for sine/builtin tones).",
+            "examples": [
+              880.0
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "sound"
+        ],
+        "title": "PlaybackRequest",
+        "examples": [
+          {
+            "duration": 2.0,
+            "frequency": 880.0,
+            "sound": "sine"
+          }
+        ]
+      },
+      "PlaybackResponse": {
+        "properties": {
+          "played": {
+            "type": "boolean",
+            "title": "Played",
+            "description": "Whether playback was started successfully.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "played"
+        ],
+        "title": "PlaybackResponse",
+        "examples": [
+          {
+            "played": true
+          }
+        ]
+      },
+      "PresetCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Human-readable preset name.",
+            "examples": [
+              "School day"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "title": "Start",
+            "description": "First lesson start time in HH:MM 24-hour format.",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "lesson_length": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Lesson Length",
+            "description": "Default lesson duration in minutes.",
+            "examples": [
+              45
+            ]
+          },
+          "lesson_count": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Lesson Count",
+            "description": "Number of lessons per day.",
+            "examples": [
+              8
+            ]
+          },
+          "break_length": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Break Length",
+            "description": "Default break duration in minutes between lessons.",
+            "default": 0,
+            "examples": [
+              10
+            ]
+          },
+          "breaks": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Breaks",
+            "description": "Break duration in minutes for each inter-lesson gap (length should be lesson_count - 1).",
+            "examples": [
+              [
+                10,
+                10,
+                10,
+                10,
+                10,
+                10,
+                10
+              ]
+            ]
+          },
+          "global_start_sound": {
+            "type": "string",
+            "title": "Global Start Sound",
+            "description": "Default sound for lesson starts: \"default\", \"sine\", or an uploaded media filename.",
+            "default": "default",
+            "examples": [
+              "sine"
+            ]
+          },
+          "global_end_sound": {
+            "type": "string",
+            "title": "Global End Sound",
+            "description": "Default sound for lesson ends: \"default\", \"sine\", or an uploaded media filename.",
+            "default": "default",
+            "examples": [
+              "sine"
+            ]
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSchema"
+            },
+            "type": "array",
+            "title": "Lessons",
+            "description": "Explicit lesson schedule; when empty, lessons are generated from start, lengths, and breaks.",
+            "examples": [
+              []
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "start",
+          "lesson_length",
+          "lesson_count"
+        ],
+        "title": "PresetCreate",
+        "examples": [
+          {
+            "break_length": 10,
+            "breaks": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "global_end_sound": "sine",
+            "global_start_sound": "sine",
+            "lesson_count": 8,
+            "lesson_length": 45,
+            "lessons": [],
+            "name": "School day",
+            "start": "08:00"
+          }
+        ]
+      },
+      "PresetResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Unique preset identifier.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Human-readable preset name.",
+            "examples": [
+              "School day"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "title": "Start",
+            "description": "First lesson start time in HH:MM 24-hour format.",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "lesson_length": {
+            "type": "integer",
+            "title": "Lesson Length",
+            "description": "Default lesson duration in minutes.",
+            "examples": [
+              45
+            ]
+          },
+          "lesson_count": {
+            "type": "integer",
+            "title": "Lesson Count",
+            "description": "Number of lessons per day.",
+            "examples": [
+              8
+            ]
+          },
+          "break_length": {
+            "type": "integer",
+            "title": "Break Length",
+            "description": "Default break duration in minutes between lessons.",
+            "examples": [
+              10
+            ]
+          },
+          "breaks": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Breaks",
+            "description": "Break duration in minutes for each inter-lesson gap.",
+            "examples": [
+              [
+                10,
+                10,
+                10,
+                10,
+                10,
+                10,
+                10
+              ]
+            ]
+          },
+          "global_start_sound": {
+            "type": "string",
+            "title": "Global Start Sound",
+            "description": "Default sound for lesson starts: \"default\", \"sine\", or an uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "global_end_sound": {
+            "type": "string",
+            "title": "Global End Sound",
+            "description": "Default sound for lesson ends: \"default\", \"sine\", or an uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSchema"
+            },
+            "type": "array",
+            "title": "Lessons",
+            "description": "Lesson schedule for the preset.",
+            "examples": [
+              []
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "When the preset was created.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At",
+            "description": "When the preset was last updated.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "start",
+          "lesson_length",
+          "lesson_count",
+          "break_length",
+          "breaks",
+          "global_start_sound",
+          "global_end_sound",
+          "lessons",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PresetResponse",
+        "examples": [
+          {
+            "break_length": 10,
+            "breaks": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "created_at": "2026-09-14T08:00:00",
+            "global_end_sound": "sine",
+            "global_start_sound": "sine",
+            "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "lesson_count": 8,
+            "lesson_length": 45,
+            "lessons": [],
+            "name": "School day",
+            "start": "08:00",
+            "updated_at": "2026-09-14T08:00:00"
+          }
+        ]
+      },
+      "PresetUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Human-readable preset name.",
+            "examples": [
+              "Updated school day"
+            ]
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start",
+            "description": "First lesson start time in HH:MM 24-hour format.",
+            "examples": [
+              "08:30"
+            ]
+          },
+          "lesson_length": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Length",
+            "description": "Default lesson duration in minutes.",
+            "examples": [
+              45
+            ]
+          },
+          "lesson_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Count",
+            "description": "Number of lessons per day.",
+            "examples": [
+              6
+            ]
+          },
+          "break_length": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Break Length",
+            "description": "Default break duration in minutes between lessons.",
+            "examples": [
+              10
+            ]
+          },
+          "breaks": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breaks",
+            "description": "Break duration in minutes for each inter-lesson gap.",
+            "examples": [
+              [
+                10,
+                10,
+                10,
+                10,
+                10
+              ]
+            ]
+          },
+          "global_start_sound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Global Start Sound",
+            "description": "Default sound for lesson starts: \"default\", \"sine\", or an uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "global_end_sound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Global End Sound",
+            "description": "Default sound for lesson ends: \"default\", \"sine\", or an uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "lessons": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LessonSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lessons",
+            "description": "Explicit lesson schedule.",
+            "examples": [
+              []
+            ]
+          }
+        },
+        "type": "object",
+        "title": "PresetUpdate",
+        "examples": [
+          {
+            "lesson_count": 6,
+            "name": "Updated school day"
+          }
+        ]
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Refresh Token",
+            "description": "JWT refresh token issued by a previous login or refresh.",
+            "examples": [
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshRequest",
+        "examples": [
+          {
+            "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+          }
+        ]
+      },
+      "SchedulerStatusResponse": {
+        "properties": {
+          "running": {
+            "type": "boolean",
+            "title": "Running",
+            "description": "Whether the bell scheduler service is running.",
+            "examples": [
+              true
+            ]
+          },
+          "today": {
+            "type": "string",
+            "title": "Today",
+            "description": "Current date in ISO format (YYYY-MM-DD).",
+            "examples": [
+              "2026-09-14"
+            ]
+          },
+          "preset_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset Id",
+            "description": "Preset assigned to today, or null if none.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "preset_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset Name",
+            "description": "Name of the preset assigned to today.",
+            "examples": [
+              "School day"
+            ]
+          },
+          "next_event_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Event At",
+            "description": "Scheduled time of the next upcoming bell event.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          },
+          "next_event_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Event Description",
+            "description": "Human-readable description of the next bell event.",
+            "examples": [
+              "Lesson 1 start"
+            ]
+          },
+          "events_today": {
+            "type": "integer",
+            "title": "Events Today",
+            "description": "Total number of bell events scheduled for today.",
+            "default": 0,
+            "examples": [
+              16
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "running",
+          "today"
+        ],
+        "title": "SchedulerStatusResponse",
+        "examples": [
+          {
+            "events_today": 16,
+            "next_event_at": "2026-09-14T08:00:00",
+            "next_event_description": "Lesson 1 start",
+            "preset_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "preset_name": "School day",
+            "running": true,
+            "today": "2026-09-14"
+          }
+        ]
+      },
+      "SoundOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Sound identifier: builtin id (e.g. \"sine\") or uploaded media filename.",
+            "examples": [
+              "sine"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Human-readable display name for the sound.",
+            "examples": [
+              "Sine (synthetic)"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "SoundOption",
+        "examples": [
+          {
+            "id": "sine",
+            "label": "Sine (synthetic)"
+          },
+          {
+            "id": "bell_chime_a1b2c3d4.mp3",
+            "label": "Bell chime"
+          }
+        ]
+      },
+      "SoundsResponse": {
+        "properties": {
+          "builtin": {
+            "items": {
+              "$ref": "#/components/schemas/SoundOption"
+            },
+            "type": "array",
+            "title": "Builtin",
+            "description": "Built-in synthetic sounds available for scheduling and playback.",
+            "examples": [
+              [
+                {
+                  "id": "sine",
+                  "label": "Sine (synthetic)"
+                }
+              ]
+            ]
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/SoundOption"
+            },
+            "type": "array",
+            "title": "Files",
+            "description": "Uploaded media files available as bell sounds.",
+            "examples": [
+              [
+                {
+                  "id": "bell_chime_a1b2c3d4.mp3",
+                  "label": "Bell chime"
+                }
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "builtin",
+          "files"
+        ],
+        "title": "SoundsResponse",
+        "examples": [
+          {
+            "builtin": [
+              {
+                "id": "sine",
+                "label": "Sine (synthetic)"
+              }
+            ],
+            "files": [
+              {
+                "id": "bell_chime_a1b2c3d4.mp3",
+                "label": "Bell chime"
+              }
+            ]
+          }
+        ]
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "description": "JWT access token for authenticated API requests.",
+            "examples": [
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+            ]
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "JWT refresh token used to obtain a new access token.",
+            "examples": [
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+            ]
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "description": "Token type for the Authorization header.",
+            "default": "bearer",
+            "examples": [
+              "bearer"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token"
+        ],
+        "title": "TokenResponse",
+        "examples": [
+          {
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+            "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+            "token_type": "bearer"
+          }
+        ]
+      },
+      "UserCreate": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Username",
+            "description": "Unique username for the account.",
+            "examples": [
+              "operator1"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Password",
+            "description": "Plain-text password; stored as a hash and never returned in responses.",
+            "examples": [
+              "secret"
+            ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole",
+            "description": "Account role: admin (full access) or operator (day-to-day operations).",
+            "default": "operator",
+            "examples": [
+              "operator"
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "description": "Whether the account can authenticate.",
+            "default": true,
+            "examples": [
+              true
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "UserCreate",
+        "examples": [
+          {
+            "is_active": true,
+            "password": "secret",
+            "role": "operator",
+            "username": "operator1"
+          }
+        ]
+      },
+      "UserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Unique user identifier.",
+            "examples": [
+              "550e8400-e29b-41d4-a716-446655440000"
+            ]
+          },
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "description": "Account username.",
+            "examples": [
+              "operator1"
+            ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole",
+            "description": "Account role: admin or operator.",
+            "examples": [
+              "operator"
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "description": "Whether the account can authenticate.",
+            "examples": [
+              true
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "When the account was created.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At",
+            "description": "When the account was last updated.",
+            "examples": [
+              "2026-09-14T08:00:00"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "UserResponse",
+        "examples": [
+          {
+            "created_at": "2026-09-14T08:00:00",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "is_active": true,
+            "role": "operator",
+            "updated_at": "2026-09-14T08:00:00",
+            "username": "operator1"
+          }
+        ]
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": [
+          "admin",
+          "operator"
+        ],
+        "title": "UserRole"
+      },
+      "UserUpdate": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username",
+            "description": "New username.",
+            "examples": [
+              "operator1"
+            ]
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password",
+            "description": "New plain-text password.",
+            "examples": [
+              "new-secret"
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "New account role.",
+            "examples": [
+              "admin"
+            ]
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active",
+            "description": "Whether the account can authenticate.",
+            "examples": [
+              false
+            ]
+          }
+        },
+        "type": "object",
+        "title": "UserUpdate",
+        "examples": [
+          {
+            "is_active": false,
+            "role": "admin"
+          }
+        ]
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VolumeResponse": {
+        "properties": {
+          "volume": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Volume",
+            "description": "Current system playback volume (0–100).",
+            "examples": [
+              75
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "volume"
+        ],
+        "title": "VolumeResponse",
+        "examples": [
+          {
+            "volume": 75
+          }
+        ]
+      },
+      "VolumeUpdate": {
+        "properties": {
+          "volume": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Volume",
+            "description": "Desired system playback volume (0–100).",
+            "examples": [
+              75
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "volume"
+        ],
+        "title": "VolumeUpdate",
+        "examples": [
+          {
+            "volume": 75
+          }
+        ]
+      },
+      "WeeklyAssignmentsResponse": {
+        "properties": {
+          "monday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monday",
+            "description": "Preset assigned to Monday, or null if unassigned.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "tuesday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tuesday",
+            "description": "Preset assigned to Tuesday, or null if unassigned.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "wednesday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wednesday",
+            "description": "Preset assigned to Wednesday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "thursday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thursday",
+            "description": "Preset assigned to Thursday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "friday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Friday",
+            "description": "Preset assigned to Friday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "saturday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saturday",
+            "description": "Preset assigned to Saturday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "sunday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunday",
+            "description": "Preset assigned to Sunday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          }
+        },
+        "type": "object",
+        "title": "WeeklyAssignmentsResponse",
+        "examples": [
+          {
+            "monday": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "tuesday": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          }
+        ]
+      },
+      "WeeklyAssignmentsUpdate": {
+        "properties": {
+          "monday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monday",
+            "description": "Preset assigned to Monday, or null if unassigned.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "tuesday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tuesday",
+            "description": "Preset assigned to Tuesday, or null if unassigned.",
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "wednesday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wednesday",
+            "description": "Preset assigned to Wednesday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "thursday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thursday",
+            "description": "Preset assigned to Thursday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "friday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Friday",
+            "description": "Preset assigned to Friday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "saturday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saturday",
+            "description": "Preset assigned to Saturday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          },
+          "sunday": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunday",
+            "description": "Preset assigned to Sunday, or null if unassigned.",
+            "examples": [
+              null
+            ]
+          }
+        },
+        "type": "object",
+        "title": "WeeklyAssignmentsUpdate",
+        "examples": [
+          {
+            "monday": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "tuesday": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
