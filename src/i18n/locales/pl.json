@@ -1,0 +1,234 @@
+{
+  "brand": {
+    "name": "Bell Manager"
+  },
+  "language": {
+    "label": "Język",
+    "pl": "Polski",
+    "en": "Angielski"
+  },
+  "nav": {
+    "main": "Główna nawigacja",
+    "dashboard": "Panel",
+    "presets": "Presety",
+    "schedule": "Harmonogram tygodniowy",
+    "media": "Media",
+    "controls": "Sterowanie",
+    "logs": "Logi",
+    "users": "Użytkownicy"
+  },
+  "common": {
+    "save": "Zapisz",
+    "saving": "Zapisywanie…",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "refresh": "Odśwież",
+    "play": "Odtwórz",
+    "edit": "Edytuj",
+    "upload": "Prześlij",
+    "actions": "Akcje",
+    "name": "Nazwa",
+    "start": "Początek",
+    "end": "Koniec",
+    "none": "Brak",
+    "emDash": "—",
+    "optional": "Opcjonalnie",
+    "saveChanges": "Zapisz zmiany",
+    "minutes": "{{count}} min",
+    "minutes_one": "{{count}} min",
+    "minutes_few": "{{count}} min",
+    "minutes_many": "{{count}} min",
+    "minutes_other": "{{count}} min"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "operator": "Operator"
+  },
+  "status": {
+    "running": "Działa",
+    "stopped": "Zatrzymany",
+    "active": "Aktywny",
+    "inactive": "Nieaktywny"
+  },
+  "auth": {
+    "signInDescription": "Zaloguj się, aby zarządzać harmonogramem dzwonków.",
+    "username": "Nazwa użytkownika",
+    "password": "Hasło",
+    "signingIn": "Logowanie…",
+    "signIn": "Zaloguj się",
+    "invalidCredentials": "Nieprawidłowa nazwa użytkownika lub hasło.",
+    "logOut": "Wyloguj się"
+  },
+  "home": {
+    "goToDashboard": "Przejdź do panelu",
+    "nextEvent": "Następne zaplanowane wydarzenie",
+    "noUpcomingEvents": "Brak zaplanowanych wydarzeń."
+  },
+  "dashboard": {
+    "title": "Panel",
+    "description": "Status harmonogramu i szybkie sterowanie.",
+    "scheduler": "Harmonogram",
+    "today": "Dzisiaj",
+    "preset": "Preset",
+    "noneAssigned": "Nie przypisany",
+    "eventsToday": "Wydarzenia dziś",
+    "nextEvent": "Następne wydarzenie",
+    "quickControls": "Szybkie sterowanie",
+    "volume": "Głośność",
+    "testSound": "Dźwięk testowy",
+    "todaysLessons": "Dzisiejsze lekcje",
+    "noLessonsInPreset": "Brak lekcji w dzisiejszym presecie.",
+    "noPresetForToday": "Brak presetu przypisanego na dziś."
+  },
+  "controls": {
+    "title": "Sterowanie",
+    "description": "Dostosuj głośność i testuj dźwięki dzwonków.",
+    "todaysPreset": "Dzisiejszy preset:",
+    "nextEvent": "Następne wydarzenie:",
+    "systemVolume": "Głośność systemowa",
+    "testPlayback": "Odtwarzanie testowe",
+    "sound": "Dźwięk",
+    "startOffset": "Przesunięcie startu (sek)",
+    "duration": "Czas trwania (sek)",
+    "frequency": "Częstotliwość (Hz)",
+    "frequencyPlaceholder": "Dla tonów sinusoidalnych",
+    "playSound": "Odtwórz dźwięk"
+  },
+  "playback": {
+    "forceTitle": "Wymuś odtwarzanie",
+    "confirmDescription": "Odtworzenie „{{sound}}” wyemituje dźwięk w całej szkole. Kontynuować?"
+  },
+  "presets": {
+    "title": "Presety",
+    "description": "Szablony harmonogramu dzwonków na dni szkolne.",
+    "newPreset": "Nowy preset",
+    "editPreset": "Edytuj preset",
+    "emptyTitle": "Brak presetów",
+    "emptyDescription": "Utwórz preset, aby zdefiniować godziny lekcji i dźwięki dzwonków.",
+    "lessons": "Lekcje",
+    "lessonLength": "Długość lekcji",
+    "deleteTitle": "Usuń preset",
+    "deleteDescription": "Tej operacji nie można cofnąć. Preset zostanie trwale usunięty.",
+    "configureDescription": "Skonfiguruj godziny lekcji i dźwięki dzwonków.",
+    "general": "Ogólne",
+    "firstLessonStart": "Początek pierwszej lekcji",
+    "lessonCount": "Liczba lekcji",
+    "lessonLengthMin": "Długość lekcji (min)",
+    "defaultBreak": "Domyślna przerwa (min)",
+    "globalStartSound": "Globalny dźwięk początku",
+    "globalEndSound": "Globalny dźwięk końca",
+    "generateSchedule": "Generuj harmonogram",
+    "createPreset": "Utwórz preset"
+  },
+  "schedule": {
+    "title": "Harmonogram tygodniowy",
+    "description": "Przypisz preset dzwonków do każdego dnia tygodnia.",
+    "dayAssignments": "Przypisania dni",
+    "noPreset": "Brak presetu",
+    "hideLessons": "Ukryj",
+    "showLessons": "Pokaż",
+    "lessonCount_one": "{{count}} lekcję",
+    "lessonCount_few": "{{count}} lekcje",
+    "lessonCount_many": "{{count}} lekcji",
+    "lessonCount_other": "{{count}} lekcji",
+    "saveSchedule": "Zapisz harmonogram",
+    "days": {
+      "monday": "Poniedziałek",
+      "tuesday": "Wtorek",
+      "wednesday": "Środa",
+      "thursday": "Czwartek",
+      "friday": "Piątek",
+      "saturday": "Sobota",
+      "sunday": "Niedziela"
+    },
+    "table": {
+      "break": "Przerwa",
+      "startSound": "Dźwięk początku",
+      "endSound": "Dźwięk końca",
+      "empty": "Brak lekcji. Ustaw parametry i wygeneruj harmonogram."
+    }
+  },
+  "media": {
+    "title": "Biblioteka mediów",
+    "description": "Przesyłaj i zarządzaj plikami dźwięków dzwonków.",
+    "emptyTitle": "Brak plików",
+    "emptyDescription": "Prześlij pliki audio, aby używać ich jako niestandardowych dźwięków dzwonków.",
+    "deleteTitle": "Usuń plik",
+    "deleteDescription": "Ten plik zostanie trwale usunięty.",
+    "editTitle": "Edytuj plik",
+    "displayName": "Nazwa wyświetlana",
+    "trimStart": "Przycięcie od (sekundy)",
+    "trimEnd": "Przycięcie do (sekundy, puste = koniec pliku)"
+  },
+  "users": {
+    "title": "Użytkownicy",
+    "description": "Zarządzaj kontami użytkowników i rolami.",
+    "newUser": "Nowy użytkownik",
+    "editUser": "Edytuj użytkownika",
+    "username": "Nazwa użytkownika",
+    "password": "Hasło",
+    "newPassword": "Nowe hasło (puste = bez zmian)",
+    "role": "Rola",
+    "active": "Aktywny",
+    "created": "Utworzono",
+    "createUser": "Utwórz użytkownika",
+    "deleteTitle": "Usuń użytkownika",
+    "deleteDescription": "To konto użytkownika zostanie trwale usunięte."
+  },
+  "logs": {
+    "title": "Logi",
+    "description": "Dane wyjściowe logów aplikacji.",
+    "lines": "Linie",
+    "autoRefresh": "Auto-odświeżanie (5 s)",
+    "empty": "Brak linii logów."
+  },
+  "sounds": {
+    "selectPlaceholder": "Wybierz dźwięk",
+    "builtin": "Wbudowane",
+    "uploaded": "Przesłane pliki"
+  },
+  "countdown": {
+    "nextEvent": "Następne wydarzenie",
+    "now": "Teraz"
+  },
+  "errors": {
+    "genericTitle": "Coś poszło nie tak",
+    "loadFailed": "Nie udało się załadować danych.",
+    "schedulerStatus": "Nie udało się załadować statusu harmonogramu",
+    "loadMedia": "Nie udało się załadować mediów"
+  },
+  "toasts": {
+    "soundPlayed": "Dźwięk odtworzony",
+    "soundPlayFailed": "Nie udało się odtworzyć dźwięku",
+    "playbackStarted": "Odtwarzanie rozpoczęte",
+    "playbackFailed": "Odtwarzanie nie powiodło się",
+    "volumeUpdated": "Głośność zaktualizowana",
+    "volumeUpdateFailed": "Nie udało się zaktualizować głośności",
+    "fileUploaded": "Plik przesłany",
+    "uploadFailed": "Przesyłanie nie powiodło się",
+    "mediaUpdated": "Plik zaktualizowany",
+    "updateFailed": "Aktualizacja nie powiodła się",
+    "mediaDeleted": "Plik usunięty",
+    "deleteFailed": "Usuwanie nie powiodło się",
+    "playMediaFailed": "Nie udało się odtworzyć pliku",
+    "scheduleSaved": "Harmonogram tygodniowy zapisany",
+    "scheduleSaveFailed": "Nie udało się zapisać harmonogramu",
+    "presetCreated": "Preset utworzony",
+    "presetCreateFailed": "Nie udało się utworzyć presetu",
+    "presetSaved": "Preset zapisany",
+    "presetSaveFailed": "Nie udało się zapisać presetu",
+    "presetDeleted": "Preset usunięty",
+    "presetDeleteFailed": "Nie udało się usunąć presetu",
+    "userCreated": "Użytkownik utworzony",
+    "userCreateFailed": "Nie udało się utworzyć użytkownika",
+    "userUpdated": "Użytkownik zaktualizowany",
+    "userUpdateFailed": "Nie udało się zaktualizować użytkownika",
+    "userDeleted": "Użytkownik usunięty",
+    "userDeleteFailed": "Nie udało się usunąć użytkownika"
+  },
+  "units": {
+    "bytes": "B",
+    "kilobytes": "KB",
+    "megabytes": "MB"
+  }
+}

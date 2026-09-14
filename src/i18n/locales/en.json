@@ -1,0 +1,230 @@
+{
+  "brand": {
+    "name": "Bell Manager"
+  },
+  "language": {
+    "label": "Language",
+    "pl": "Polish",
+    "en": "English"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "presets": "Presets",
+    "schedule": "Weekly Schedule",
+    "media": "Media",
+    "controls": "Controls",
+    "logs": "Logs",
+    "users": "Users"
+  },
+  "common": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "refresh": "Refresh",
+    "play": "Play",
+    "edit": "Edit",
+    "upload": "Upload",
+    "actions": "Actions",
+    "name": "Name",
+    "start": "Start",
+    "end": "End",
+    "none": "None",
+    "emDash": "—",
+    "optional": "Optional",
+    "saveChanges": "Save changes",
+    "minutes": "{{count}} min",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min"
+  },
+  "roles": {
+    "admin": "Admin",
+    "operator": "Operator"
+  },
+  "status": {
+    "running": "Running",
+    "stopped": "Stopped",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "auth": {
+    "signInDescription": "Sign in to manage school bell schedules.",
+    "username": "Username",
+    "password": "Password",
+    "signingIn": "Signing in…",
+    "signIn": "Sign in",
+    "invalidCredentials": "Invalid username or password.",
+    "logOut": "Log out"
+  },
+  "home": {
+    "goToDashboard": "Go to Dashboard",
+    "nextEvent": "Next scheduled bell event",
+    "noUpcomingEvents": "No upcoming events scheduled."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Scheduler status and quick controls.",
+    "scheduler": "Scheduler",
+    "today": "Today",
+    "preset": "Preset",
+    "noneAssigned": "None assigned",
+    "eventsToday": "Events today",
+    "nextEvent": "Next event",
+    "quickControls": "Quick controls",
+    "volume": "Volume",
+    "testSound": "Test sound",
+    "todaysLessons": "Today's lessons",
+    "noLessonsInPreset": "No lessons in today's preset.",
+    "noPresetForToday": "No preset assigned for today."
+  },
+  "controls": {
+    "title": "Controls",
+    "description": "Adjust volume and test bell sounds.",
+    "todaysPreset": "Today's preset:",
+    "nextEvent": "Next event:",
+    "systemVolume": "System volume",
+    "testPlayback": "Test playback",
+    "sound": "Sound",
+    "startOffset": "Start offset (sec)",
+    "duration": "Duration (sec)",
+    "frequency": "Frequency (Hz)",
+    "frequencyPlaceholder": "For sine tones",
+    "playSound": "Play sound"
+  },
+  "playback": {
+    "forceTitle": "Force playback",
+    "confirmDescription": "Playing \"{{sound}}\" will broadcast the sound throughout the school. Continue?"
+  },
+  "presets": {
+    "title": "Presets",
+    "description": "Bell schedule templates for school days.",
+    "newPreset": "New preset",
+    "editPreset": "Edit preset",
+    "emptyTitle": "No presets yet",
+    "emptyDescription": "Create a preset to define lesson times and bell sounds.",
+    "lessons": "Lessons",
+    "lessonLength": "Lesson length",
+    "deleteTitle": "Delete preset",
+    "deleteDescription": "This action cannot be undone. The preset will be permanently removed.",
+    "configureDescription": "Configure lesson times and bell sounds.",
+    "general": "General",
+    "firstLessonStart": "First lesson start",
+    "lessonCount": "Lesson count",
+    "lessonLengthMin": "Lesson length (min)",
+    "defaultBreak": "Default break (min)",
+    "globalStartSound": "Global start sound",
+    "globalEndSound": "Global end sound",
+    "generateSchedule": "Generate schedule",
+    "createPreset": "Create preset"
+  },
+  "schedule": {
+    "title": "Weekly Schedule",
+    "description": "Assign a bell preset to each day of the week.",
+    "dayAssignments": "Day assignments",
+    "noPreset": "No preset",
+    "hideLessons": "Hide",
+    "showLessons": "Show",
+    "lessonCount_one": "{{count}} lesson",
+    "lessonCount_other": "{{count}} lessons",
+    "saveSchedule": "Save schedule",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "table": {
+      "break": "Break",
+      "startSound": "Start sound",
+      "endSound": "End sound",
+      "empty": "No lessons. Set parameters and generate a schedule."
+    }
+  },
+  "media": {
+    "title": "Media Library",
+    "description": "Upload and manage bell sound files.",
+    "emptyTitle": "No media files",
+    "emptyDescription": "Upload audio files to use as custom bell sounds.",
+    "deleteTitle": "Delete media",
+    "deleteDescription": "This file will be permanently removed.",
+    "editTitle": "Edit media",
+    "displayName": "Display name",
+    "trimStart": "Trim start (seconds)",
+    "trimEnd": "Trim end (seconds, empty = end of file)"
+  },
+  "users": {
+    "title": "Users",
+    "description": "Manage user accounts and roles.",
+    "newUser": "New user",
+    "editUser": "Edit user",
+    "username": "Username",
+    "password": "Password",
+    "newPassword": "New password (leave blank to keep)",
+    "role": "Role",
+    "active": "Active",
+    "created": "Created",
+    "createUser": "Create user",
+    "deleteTitle": "Delete user",
+    "deleteDescription": "This user account will be permanently removed."
+  },
+  "logs": {
+    "title": "Logs",
+    "description": "Application log output.",
+    "lines": "Lines",
+    "autoRefresh": "Auto-refresh (5s)",
+    "empty": "No log lines."
+  },
+  "sounds": {
+    "selectPlaceholder": "Select sound",
+    "builtin": "Built-in",
+    "uploaded": "Uploaded files"
+  },
+  "countdown": {
+    "nextEvent": "Next event",
+    "now": "Now"
+  },
+  "errors": {
+    "genericTitle": "Something went wrong",
+    "loadFailed": "Failed to load data.",
+    "schedulerStatus": "Failed to load scheduler status",
+    "loadMedia": "Failed to load media"
+  },
+  "toasts": {
+    "soundPlayed": "Sound played",
+    "soundPlayFailed": "Failed to play sound",
+    "playbackStarted": "Playback started",
+    "playbackFailed": "Playback failed",
+    "volumeUpdated": "Volume updated",
+    "volumeUpdateFailed": "Failed to update volume",
+    "fileUploaded": "File uploaded",
+    "uploadFailed": "Upload failed",
+    "mediaUpdated": "Media updated",
+    "updateFailed": "Update failed",
+    "mediaDeleted": "Media deleted",
+    "deleteFailed": "Delete failed",
+    "playMediaFailed": "Failed to play media",
+    "scheduleSaved": "Weekly schedule saved",
+    "scheduleSaveFailed": "Failed to save schedule",
+    "presetCreated": "Preset created",
+    "presetCreateFailed": "Failed to create preset",
+    "presetSaved": "Preset saved",
+    "presetSaveFailed": "Failed to save preset",
+    "presetDeleted": "Preset deleted",
+    "presetDeleteFailed": "Failed to delete preset",
+    "userCreated": "User created",
+    "userCreateFailed": "Failed to create user",
+    "userUpdated": "User updated",
+    "userUpdateFailed": "Failed to update user",
+    "userDeleted": "User deleted",
+    "userDeleteFailed": "Failed to delete user"
+  },
+  "units": {
+    "bytes": "B",
+    "kilobytes": "KB",
+    "megabytes": "MB"
+  }
+}
