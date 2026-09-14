@@ -96,7 +96,9 @@
   },
   "playback": {
     "forceTitle": "Wymuś odtwarzanie",
-    "confirmDescription": "Odtworzenie „{{sound}}” wyemituje dźwięk w całej szkole. Kontynuować?"
+    "confirmDescription": "Odtworzenie „{{sound}}” wyemituje dźwięk w całej szkole. Kontynuować?",
+    "playingDescription": "„{{sound}}” jest odtwarzany w całej szkole.",
+    "stop": "Zatrzymaj odtwarzanie"
   },
   "presets": {
     "title": "Presety",
@@ -202,6 +204,8 @@
     "soundPlayFailed": "Nie udało się odtworzyć dźwięku",
     "playbackStarted": "Odtwarzanie rozpoczęte",
     "playbackFailed": "Odtwarzanie nie powiodło się",
+    "playbackStopped": "Odtwarzanie zatrzymane",
+    "playbackStopFailed": "Nie udało się zatrzymać odtwarzania",
     "volumeUpdated": "Głośność zaktualizowana",
     "volumeUpdateFailed": "Nie udało się zaktualizować głośności",
     "fileUploaded": "Plik przesłany",

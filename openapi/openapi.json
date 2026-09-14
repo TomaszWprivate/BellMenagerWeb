@@ -1035,6 +1035,32 @@
         ]
       }
     },
+    "/playback/stop": {
+      "post": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Stop Playback",
+        "operationId": "stop_playback_playback_stop_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopPlaybackResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/volume": {
       "get": {
         "tags": [
@@ -2311,6 +2337,28 @@
                 "label": "Bell chime"
               }
             ]
+          }
+        ]
+      },
+      "StopPlaybackResponse": {
+        "properties": {
+          "stopped": {
+            "type": "boolean",
+            "title": "Stopped",
+            "description": "Whether an active playback process was stopped.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "stopped"
+        ],
+        "title": "StopPlaybackResponse",
+        "examples": [
+          {
+            "stopped": true
           }
         ]
       },

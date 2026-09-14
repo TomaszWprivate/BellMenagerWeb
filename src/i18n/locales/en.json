@@ -94,7 +94,9 @@
   },
   "playback": {
     "forceTitle": "Force playback",
-    "confirmDescription": "Playing \"{{sound}}\" will broadcast the sound throughout the school. Continue?"
+    "confirmDescription": "Playing \"{{sound}}\" will broadcast the sound throughout the school. Continue?",
+    "playingDescription": "\"{{sound}}\" is playing throughout the school.",
+    "stop": "Stop playback"
   },
   "presets": {
     "title": "Presets",
@@ -198,6 +200,8 @@
     "soundPlayFailed": "Failed to play sound",
     "playbackStarted": "Playback started",
     "playbackFailed": "Playback failed",
+    "playbackStopped": "Playback stopped",
+    "playbackStopFailed": "Failed to stop playback",
     "volumeUpdated": "Volume updated",
     "volumeUpdateFailed": "Failed to update volume",
     "fileUploaded": "File uploaded",

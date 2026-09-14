@@ -2,10 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   useListSoundsSoundsGet,
-  usePlaySoundPlaybackPost,
   useSchedulerStatusSchedulerStatusGet,
 } from "@/api/generated";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ForcePlaybackDialog } from "@/components/ForcePlaybackDialog";
 import { PageHeader } from "@/components/PageHeader";
 import { QueryState } from "@/components/QueryState";
 import { SoundSelect } from "@/components/SoundSelect";
@@ -17,10 +16,10 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import type { SchedulerStatusResponse, SoundsResponse } from "@/api/generated/schemas";
 import { useFormatters } from "@/hooks/useFormatters";
+import { useForcePlayback } from "@/hooks/useForcePlayback";
 import { useVolumeControl } from "@/hooks/useVolumeControl";
 import { unwrapData } from "@/lib/api-helpers";
 import { getSoundLabel } from "@/lib/sounds";
-import { toast } from "sonner";
 
 export function ControlsPage() {
   const { t } = useTranslation();
@@ -38,28 +37,25 @@ export function ControlsPage() {
   const [startOffset, setStartOffset] = useState("");
   const [duration, setDuration] = useState("");
   const [frequency, setFrequency] = useState("");
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const soundsQuery = useListSoundsSoundsGet();
   const sounds = unwrapData<SoundsResponse>(soundsQuery.data);
-
-  const playSound = usePlaySoundPlaybackPost({
-    mutation: {
-      onSuccess: () => {
-        setConfirmOpen(false);
-        toast.success(t("toasts.playbackStarted"));
-      },
-      onError: () => toast.error(t("toasts.playbackFailed")),
-    },
-  });
+  const {
+    dialogOpen,
+    openDialog,
+    handleDialogOpenChange,
+    isPlaying,
+    isStarting,
+    isStopping,
+    startPlayback,
+    stopActivePlayback,
+  } = useForcePlayback();
 
   const handlePlay = () => {
-    playSound.mutate({
-      data: {
-        sound,
-        start_offset: startOffset === "" ? null : Number(startOffset),
-        duration: duration === "" ? null : Number(duration),
-        frequency: frequency === "" ? null : Number(frequency),
-      },
+    startPlayback({
+      sound,
+      start_offset: startOffset === "" ? null : Number(startOffset),
+      duration: duration === "" ? null : Number(duration),
+      frequency: frequency === "" ? null : Number(frequency),
     });
   };
 
@@ -167,8 +163,8 @@ export function ControlsPage() {
             <div className="sm:col-span-2">
               <Button
                 className="w-full sm:w-auto"
-                disabled={playSound.isPending}
-                onClick={() => setConfirmOpen(true)}
+                disabled={isPlaying}
+                onClick={openDialog}
               >
                 {t("controls.playSound")}
               </Button>
@@ -177,17 +173,15 @@ export function ControlsPage() {
         </Card>
       </div>
 
-      <ConfirmDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-        title={t("playback.forceTitle")}
-        description={t("playback.confirmDescription", {
-          sound: getSoundLabel(sounds, sound),
-        })}
-        confirmLabel={t("common.play")}
-        destructive={false}
+      <ForcePlaybackDialog
+        open={dialogOpen}
+        onOpenChange={handleDialogOpenChange}
+        soundLabel={getSoundLabel(sounds, sound)}
+        isPlaying={isPlaying}
+        isStarting={isStarting}
+        isStopping={isStopping}
         onConfirm={handlePlay}
-        isLoading={playSound.isPending}
+        onStop={stopActivePlayback}
       />
     </div>
   );

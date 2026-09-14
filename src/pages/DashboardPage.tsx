@@ -3,10 +3,9 @@ import { useTranslation } from "react-i18next";
 import {
   useListPresetsPresetsGet,
   useListSoundsSoundsGet,
-  usePlaySoundPlaybackPost,
   useSchedulerStatusSchedulerStatusGet,
 } from "@/api/generated";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ForcePlaybackDialog } from "@/components/ForcePlaybackDialog";
 import { NextEventCountdown } from "@/components/NextEventCountdown";
 import { PageHeader } from "@/components/PageHeader";
 import { QueryState } from "@/components/QueryState";
@@ -18,11 +17,11 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import type { PresetResponse, SchedulerStatusResponse, SoundsResponse } from "@/api/generated/schemas";
 import { useFormatters } from "@/hooks/useFormatters";
+import { useForcePlayback } from "@/hooks/useForcePlayback";
 import { useVolumeControl } from "@/hooks/useVolumeControl";
 import { unwrapData } from "@/lib/api-helpers";
 import { getPresetLessons, normalizeBreaks } from "@/lib/schedule";
 import { getSoundLabel } from "@/lib/sounds";
-import { toast } from "sonner";
 
 export function DashboardPage() {
   const { t } = useTranslation();
@@ -40,9 +39,21 @@ export function DashboardPage() {
     onVolumeCommit,
   } = useVolumeControl();
   const [testSound, setTestSound] = useState("default");
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const soundsQuery = useListSoundsSoundsGet();
   const sounds = unwrapData<SoundsResponse>(soundsQuery.data);
+  const {
+    dialogOpen,
+    openDialog,
+    handleDialogOpenChange,
+    isPlaying,
+    isStarting,
+    isStopping,
+    startPlayback,
+    stopActivePlayback,
+  } = useForcePlayback({
+    startedToastKey: "toasts.soundPlayed",
+    failedToastKey: "toasts.soundPlayFailed",
+  });
 
   const todayPreset = useMemo(
     () => (status?.preset_id ? presets.find((p) => p.id === status.preset_id) : undefined),
@@ -53,16 +64,6 @@ export function DashboardPage() {
   const todayBreaks = todayPreset
     ? normalizeBreaks(todayPreset.breaks, todayPreset.lesson_count, todayPreset.break_length ?? 0)
     : [];
-
-  const playSound = usePlaySoundPlaybackPost({
-    mutation: {
-      onSuccess: () => {
-        setConfirmOpen(false);
-        toast.success(t("toasts.soundPlayed"));
-      },
-      onError: () => toast.error(t("toasts.soundPlayFailed")),
-    },
-  });
 
   const pageLoading = isLoading || presetsQuery.isLoading;
   const pageError = isError || presetsQuery.isError;
@@ -141,8 +142,8 @@ export function DashboardPage() {
                 <SoundSelect value={testSound} onValueChange={setTestSound} />
                 <Button
                   className="w-full"
-                  onClick={() => setConfirmOpen(true)}
-                  disabled={playSound.isPending}
+                  onClick={openDialog}
+                  disabled={isPlaying}
                 >
                   {t("common.play")}
                 </Button>
@@ -173,17 +174,15 @@ export function DashboardPage() {
         </div>
       </QueryState>
 
-      <ConfirmDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-        title={t("playback.forceTitle")}
-        description={t("playback.confirmDescription", {
-          sound: getSoundLabel(sounds, testSound),
-        })}
-        confirmLabel={t("common.play")}
-        destructive={false}
-        onConfirm={() => playSound.mutate({ data: { sound: testSound } })}
-        isLoading={playSound.isPending}
+      <ForcePlaybackDialog
+        open={dialogOpen}
+        onOpenChange={handleDialogOpenChange}
+        soundLabel={getSoundLabel(sounds, testSound)}
+        isPlaying={isPlaying}
+        isStarting={isStarting}
+        isStopping={isStopping}
+        onConfirm={() => startPlayback({ sound: testSound })}
+        onStop={stopActivePlayback}
       />
     </div>
   );
