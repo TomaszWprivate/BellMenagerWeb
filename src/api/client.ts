@@ -1,83 +1,96 @@
-import { getRefreshToken, getAccessToken, setTokens, clearTokens } from "@/auth/authStorage";
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
+import {
+  clearTokens,
+  getAccessToken,
+  getRefreshToken,
+  setTokens,
+} from "@/auth/authStorage";
+import { isAuthFailure } from "@/lib/errors";
 
-const API_BASE = "/api/v1";
+export const API_BASE_URL = "/api/v1";
+
+type RetryableRequestConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+};
+
+function isAuthRoute(url: string | undefined): boolean {
+  if (!url) return false;
+  return url.includes("/auth/login") || url.includes("/auth/refresh");
+}
+
+export const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    Accept: "application/json",
+  },
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = getAccessToken();
+  if (token && !isAuthRoute(config.url)) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 let refreshPromise: Promise<string | null> | null = null;
 
 async function refreshAccessToken(): Promise<string | null> {
   const refreshToken = getRefreshToken();
-  if (!refreshToken) return null;
-
-  const res = await fetch(`${API_BASE}/auth/refresh`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ refresh_token: refreshToken }),
-  });
-
-  if (!res.ok) {
-    clearTokens();
+  if (!refreshToken) {
     return null;
   }
 
-  const data = await res.json();
-  setTokens(data.access_token, refreshToken);
-  return data.access_token;
+  const response = await axios.post<{ access_token: string }>(
+    `${API_BASE_URL}/auth/refresh`,
+    { refresh_token: refreshToken },
+    { headers: { Accept: "application/json" } },
+  );
+
+  const nextAccessToken = response.data.access_token;
+  setTokens(nextAccessToken, refreshToken);
+  return nextAccessToken;
 }
 
-function getHeaders(h?: RequestInit["headers"]): Record<string, string> {
-  if (!h) return {};
-  if (h instanceof Headers) return Object.fromEntries(h.entries());
-  if (Symbol.iterator in h) {
-    return Object.fromEntries(
-      Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-    );
-  }
-  const headers: Record<string, string> = {};
-  for (const [name, value] of Object.entries(h as Record<string, string | undefined>)) {
-    if (value !== undefined) headers[name] = value;
-  }
-  return headers;
-}
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error: AxiosError) => {
+    const original = error.config as RetryableRequestConfig | undefined;
+    const status = error.response?.status;
+    const url = original?.url ?? "";
 
-function isAuthEndpoint(url: string): boolean {
-  return url.includes("/auth/login") || url.includes("/auth/refresh");
-}
-
-export async function customFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
-  const fullUrl = url.startsWith("/api/v1") ? url : `${API_BASE}${url}`;
-  const headers = getHeaders(options.headers);
-
-  const accessToken = getAccessToken();
-  if (accessToken && !isAuthEndpoint(fullUrl)) {
-    headers.Authorization = `Bearer ${accessToken}`;
-  }
-
-  const doFetch = () =>
-    fetch(fullUrl, {
-      ...options,
-      headers,
-    });
-
-  let res = await doFetch();
-
-  if (res.status === 401 && !isAuthEndpoint(fullUrl)) {
-    if (!refreshPromise) {
-      refreshPromise = refreshAccessToken().finally(() => {
-        refreshPromise = null;
-      });
+    if (status !== 401 || !original || original._retry || isAuthRoute(url)) {
+      return Promise.reject(error);
     }
-    const newToken = await refreshPromise;
-    if (newToken) {
-      headers.Authorization = `Bearer ${newToken}`;
-      res = await doFetch();
-    } else {
-      window.location.href = "/login";
+
+    original._retry = true;
+
+    try {
+      if (!refreshPromise) {
+        refreshPromise = refreshAccessToken().finally(() => {
+          refreshPromise = null;
+        });
+      }
+
+      const nextToken = await refreshPromise;
+      if (!nextToken) {
+        clearTokens();
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+        return Promise.reject(error);
+      }
+
+      original.headers.Authorization = `Bearer ${nextToken}`;
+      return apiClient(original);
+    } catch (refreshError) {
+      if (isAuthFailure(refreshError)) {
+        clearTokens();
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+      }
+      return Promise.reject(refreshError);
     }
-  }
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  const data = body ? JSON.parse(body) : {};
-  return { data, status: res.status, headers: res.headers } as T;
-}
-
-export default customFetch;
+  },
+);

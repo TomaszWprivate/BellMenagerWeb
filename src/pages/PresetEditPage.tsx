@@ -16,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { unwrapData } from "@/lib/api-helpers";
 import {
   createDefaultBreaks,
   generateLessonsFromParams,
@@ -63,7 +62,7 @@ export function PresetEditPage() {
   const presetQuery = useGetPresetEndpointPresetsPresetIdGet(id!, {
     query: { enabled: !isNew && !!id },
   });
-  const existing = unwrapData<PresetResponse>(presetQuery.data);
+  const existing = presetQuery.data;
 
   const initialForm = useMemo(
     () => (existing ? toForm(existing) : defaultForm),

@@ -14,8 +14,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { LogsResponse } from "@/api/generated/schemas";
-import { unwrapData } from "@/lib/api-helpers";
 
 const LINE_OPTIONS = [200, 500, 1000];
 
@@ -28,7 +26,7 @@ export function LogsPage() {
     { lines },
     { query: { refetchInterval: autoRefresh ? 5000 : false } },
   );
-  const logs = unwrapData<LogsResponse>(data);
+  const logs = data;
 
   return (
     <div>

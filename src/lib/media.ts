@@ -1,13 +1,4 @@
-import { getAccessToken } from "@/auth/authStorage";
-
-export async function fetchMediaBlob(mediaId: string): Promise<Blob> {
-  const token = getAccessToken();
-  const res = await fetch(`/api/v1/media/${mediaId}/content`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  });
-  if (!res.ok) throw new Error("Failed to load media");
-  return res.blob();
-}
+import { fetchMediaContentBlob } from "@/api/media";
 
 export type MediaTrim = {
   trim_start: number;
@@ -15,7 +6,7 @@ export type MediaTrim = {
 };
 
 export async function playMediaPreview(mediaId: string, trim: MediaTrim): Promise<void> {
-  const blob = await fetchMediaBlob(mediaId);
+  const blob = await fetchMediaContentBlob(mediaId);
   const url = URL.createObjectURL(blob);
   const audio = new Audio(url);
 

@@ -156,7 +156,9 @@
     "editTitle": "Edit media",
     "displayName": "Display name",
     "trimStart": "Trim start (seconds)",
-    "trimEnd": "Trim end (seconds, empty = end of file)"
+    "trimEnd": "Trim end (seconds, empty = end of file)",
+    "trimSection": "Trim playback",
+    "trimEndPlaceholder": "End of file"
   },
   "users": {
     "title": "Users",
@@ -171,7 +173,8 @@
     "created": "Created",
     "createUser": "Create user",
     "deleteTitle": "Delete user",
-    "deleteDescription": "This user account will be permanently removed."
+    "deleteDescription": "This user account will be permanently removed.",
+    "you": "You"
   },
   "logs": {
     "title": "Logs",
@@ -185,12 +188,30 @@
     "builtin": "Built-in",
     "uploaded": "Uploaded files"
   },
+  "theme": {
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "server": {
+    "unavailableTitle": "Server unavailable",
+    "unavailableSubtitle": "Bell Manager",
+    "unavailableDescription": "The application cannot reach the API. Make sure bell_manager_server is running and try again.",
+    "retry": "Try again",
+    "loading": "Checking connection…"
+  },
   "countdown": {
     "nextEvent": "Next event",
     "now": "Now"
   },
   "errors": {
     "genericTitle": "Something went wrong",
+    "generic": "Something went wrong. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to do that.",
+    "conflict": "This action conflicts with existing data.",
+    "network": "Could not reach the server. Check your connection.",
     "loadFailed": "Failed to load data.",
     "schedulerStatus": "Failed to load scheduler status",
     "loadMedia": "Failed to load media"
@@ -219,6 +240,7 @@
     "presetSaveFailed": "Failed to save preset",
     "presetDeleted": "Preset deleted",
     "presetDeleteFailed": "Failed to delete preset",
+    "presetDeleteAssigned": "This preset is assigned on the weekly schedule and cannot be deleted.",
     "userCreated": "User created",
     "userCreateFailed": "Failed to create user",
     "userUpdated": "User updated",

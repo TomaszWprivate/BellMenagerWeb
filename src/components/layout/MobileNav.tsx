@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { navItems } from "@/components/layout/nav-items";
 import { useAuth } from "@/auth/AuthContext";
 import { UserRole } from "@/api/generated/schemas";
@@ -17,6 +18,7 @@ export function MobileHeader() {
       <span className="font-semibold">{t("brand.name")}</span>
       <div className="flex items-center gap-1">
         <LanguageSwitcher />
+        <ThemeToggle compact />
         <Button variant="ghost" size="icon" onClick={logout} aria-label={t("auth.logOut")}>
           <LogOut className="size-4" />
         </Button>

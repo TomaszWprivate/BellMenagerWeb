@@ -7,17 +7,15 @@ export async function publicFetch<T>(url: string, options: RequestInit = {}): Pr
   const fullUrl = url.startsWith("/api/v1") ? url : `${API_BASE}${url}`;
   const res = await fetch(fullUrl, options);
 
+  if (!res.ok) {
+    throw new Error(i18n.t("errors.schedulerStatus"));
+  }
+
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   const data = body ? JSON.parse(body) : {};
-  return { data, status: res.status, headers: res.headers } as T;
+  return data as T;
 }
 
 export async function fetchSchedulerStatusPublic(): Promise<SchedulerStatusResponse> {
-  const res = await publicFetch<{ data: SchedulerStatusResponse; status: number }>(
-    "/scheduler/status",
-  );
-  if (res.status !== 200) {
-    throw new Error(i18n.t("errors.schedulerStatus"));
-  }
-  return res.data;
+  return publicFetch<SchedulerStatusResponse>("/scheduler/status");
 }

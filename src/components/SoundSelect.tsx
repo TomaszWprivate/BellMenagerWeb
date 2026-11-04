@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { useListSoundsSoundsGet } from "@/api/generated";
-import type { SoundsResponse } from "@/api/generated/schemas";
-import { unwrapData } from "@/lib/api-helpers";
 import {
   Select,
   SelectContent,
@@ -28,7 +26,7 @@ export function SoundSelect({
 }: SoundSelectProps) {
   const { t } = useTranslation();
   const { data, isLoading } = useListSoundsSoundsGet();
-  const sounds = unwrapData<SoundsResponse>(data);
+  const sounds = data;
 
   if (isLoading) return <Skeleton className="h-8 w-full" />;
 

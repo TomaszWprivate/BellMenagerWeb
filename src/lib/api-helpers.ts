@@ -1,9 +1,3 @@
-export function unwrapData<T>(response: unknown, okStatus = 200): T | undefined {
-  const r = response as { data: unknown; status: number } | undefined;
-  if (!r || r.status !== okStatus) return undefined;
-  return r.data as T;
-}
-
 export interface ByteUnitLabels {
   bytes: string;
   kilobytes: string;

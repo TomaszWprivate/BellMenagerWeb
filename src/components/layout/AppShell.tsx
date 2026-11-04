@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileBottomNav, MobileHeader } from "@/components/layout/MobileNav";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/auth/AuthContext";
@@ -22,6 +23,7 @@ export function AppShell() {
           <div />
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
+            <ThemeToggle compact />
             <span className="text-sm text-muted-foreground">{user?.username}</span>
             <Badge variant="secondary">
               {user?.role === UserRole.admin ? t("roles.admin") : t("roles.operator")}

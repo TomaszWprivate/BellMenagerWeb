@@ -16,9 +16,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { PresetResponse } from "@/api/generated/schemas";
-import { unwrapData } from "@/lib/api-helpers";
+import axios from "axios";
 import { toast } from "sonner";
+import { getApiErrorMessage } from "@/lib/errors";
 import { useQueryClient } from "@tanstack/react-query";
 import { getListPresetsPresetsGetQueryKey } from "@/api/generated/presets/presets";
 
@@ -26,7 +26,7 @@ export function PresetsPage() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { data, isLoading, isError, error } = useListPresetsPresetsGet();
-  const presets = unwrapData<PresetResponse[]>(data) ?? [];
+  const presets = data ?? [];
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const deletePreset = useDeletePresetPresetsPresetIdDelete({
@@ -36,7 +36,14 @@ export function PresetsPage() {
         void queryClient.invalidateQueries({ queryKey: getListPresetsPresetsGetQueryKey() });
         setDeleteId(null);
       },
-      onError: () => toast.error(t("toasts.presetDeleteFailed")),
+      onError: (error) => {
+        setDeleteId(null);
+        if (axios.isAxiosError(error) && error.response?.status === 409) {
+          toast.error(t("toasts.presetDeleteAssigned"));
+          return;
+        }
+        toast.error(getApiErrorMessage(error, t("toasts.presetDeleteFailed")));
+      },
     },
   });
 

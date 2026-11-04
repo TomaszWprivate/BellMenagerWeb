@@ -14,18 +14,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
-import type { SchedulerStatusResponse, SoundsResponse } from "@/api/generated/schemas";
 import { useFormatters } from "@/hooks/useFormatters";
 import { useForcePlayback } from "@/hooks/useForcePlayback";
 import { useVolumeControl } from "@/hooks/useVolumeControl";
-import { unwrapData } from "@/lib/api-helpers";
 import { getSoundLabel } from "@/lib/sounds";
 
 export function ControlsPage() {
   const { t } = useTranslation();
   const { emDash } = useFormatters();
   const schedulerQuery = useSchedulerStatusSchedulerStatusGet();
-  const status = unwrapData<SchedulerStatusResponse>(schedulerQuery.data);
+  const status = schedulerQuery.data;
   const {
     volumeQuery,
     displayVolume,
@@ -38,7 +36,7 @@ export function ControlsPage() {
   const [duration, setDuration] = useState("");
   const [frequency, setFrequency] = useState("");
   const soundsQuery = useListSoundsSoundsGet();
-  const sounds = unwrapData<SoundsResponse>(soundsQuery.data);
+  const sounds = soundsQuery.data;
   const {
     dialogOpen,
     openDialog,

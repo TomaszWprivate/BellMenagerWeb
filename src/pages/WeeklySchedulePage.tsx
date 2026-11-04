@@ -24,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { unwrapData } from "@/lib/api-helpers";
 import { getPresetLessons, normalizeBreaks } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -121,8 +120,8 @@ export function WeeklySchedulePage() {
   const { t } = useTranslation();
   const assignmentsQuery = useGetWeeklyAssignmentsWeeklyAssignmentsGet();
   const presetsQuery = useListPresetsPresetsGet();
-  const assignments = unwrapData<WeeklyAssignmentsResponse>(assignmentsQuery.data);
-  const presets = unwrapData<PresetResponse[]>(presetsQuery.data) ?? [];
+  const assignments = assignmentsQuery.data;
+  const presets = presetsQuery.data ?? [];
 
   const [overrides, setOverrides] = useState<WeeklyAssignmentsUpdate>({});
   const form = useMemo(

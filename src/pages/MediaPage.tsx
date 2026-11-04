@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { QueryState } from "@/components/QueryState";
 import { EmptyState } from "@/components/EmptyState";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { MediaTrimEditor } from "@/components/MediaTrimEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,7 +25,7 @@ import {
 } from "@/components/ui/dialog";
 import { useFormatters } from "@/hooks/useFormatters";
 import { playMediaPreview } from "@/lib/media";
-import { unwrapData } from "@/lib/api-helpers";
+import { getApiErrorMessage } from "@/lib/errors";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { getListMediaMediaGetQueryKey } from "@/api/generated/media/media";
@@ -35,12 +36,12 @@ export function MediaPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const { data, isLoading, isError, error } = useListMediaMediaGet();
-  const media = unwrapData<MediaResponse[]>(data) ?? [];
+  const media = data ?? [];
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [editItem, setEditItem] = useState<MediaResponse | null>(null);
   const [editName, setEditName] = useState("");
   const [editTrimStart, setEditTrimStart] = useState(0);
-  const [editTrimEnd, setEditTrimEnd] = useState<string>("");
+  const [editTrimEnd, setEditTrimEnd] = useState<number | null>(null);
 
   const upload = useUploadMediaMediaPost({
     mutation: {
@@ -48,7 +49,7 @@ export function MediaPage() {
         toast.success(t("toasts.fileUploaded"));
         void queryClient.invalidateQueries({ queryKey: getListMediaMediaGetQueryKey() });
       },
-      onError: () => toast.error(t("toasts.uploadFailed")),
+      onError: (error) => toast.error(getApiErrorMessage(error, t("toasts.uploadFailed"))),
     },
   });
 
@@ -59,7 +60,7 @@ export function MediaPage() {
         void queryClient.invalidateQueries({ queryKey: getListMediaMediaGetQueryKey() });
         setEditItem(null);
       },
-      onError: () => toast.error(t("toasts.updateFailed")),
+      onError: (error) => toast.error(getApiErrorMessage(error, t("toasts.updateFailed"))),
     },
   });
 
@@ -70,7 +71,7 @@ export function MediaPage() {
         void queryClient.invalidateQueries({ queryKey: getListMediaMediaGetQueryKey() });
         setDeleteId(null);
       },
-      onError: () => toast.error(t("toasts.deleteFailed")),
+      onError: (error) => toast.error(getApiErrorMessage(error, t("toasts.deleteFailed"))),
     },
   });
 
@@ -84,7 +85,7 @@ export function MediaPage() {
     setEditItem(item);
     setEditName(item.original_name);
     setEditTrimStart(item.trim_start);
-    setEditTrimEnd(item.trim_end?.toString() ?? "");
+    setEditTrimEnd(item.trim_end);
   };
 
   const handlePlay = async (item: MediaResponse) => {
@@ -174,26 +175,23 @@ export function MediaPage() {
               <Label>{t("media.displayName")}</Label>
               <Input value={editName} onChange={(e) => setEditName(e.target.value)} />
             </div>
-            <div className="space-y-2">
-              <Label>{t("media.trimStart")}</Label>
-              <Input
-                type="number"
-                min={0}
-                step={0.1}
-                value={editTrimStart}
-                onChange={(e) => setEditTrimStart(Number(e.target.value))}
+            {editItem ? (
+              <MediaTrimEditor
+                item={editItem}
+                trimStart={editTrimStart}
+                trimEnd={editTrimEnd}
+                labels={{
+                  section: t("media.trimSection"),
+                  start: t("media.trimStart"),
+                  end: t("media.trimEnd"),
+                  endPlaceholder: t("media.trimEndPlaceholder"),
+                }}
+                onChange={({ trimStart, trimEnd }) => {
+                  setEditTrimStart(trimStart);
+                  setEditTrimEnd(trimEnd);
+                }}
               />
-            </div>
-            <div className="space-y-2">
-              <Label>{t("media.trimEnd")}</Label>
-              <Input
-                type="number"
-                min={0}
-                step={0.1}
-                value={editTrimEnd}
-                onChange={(e) => setEditTrimEnd(e.target.value)}
-              />
-            </div>
+            ) : null}
             <Button
               className="w-full"
               disabled={updateMedia.isPending}
@@ -204,7 +202,7 @@ export function MediaPage() {
                   data: {
                     original_name: editName,
                     trim_start: editTrimStart,
-                    trim_end: editTrimEnd === "" ? null : Number(editTrimEnd),
+                    trim_end: editTrimEnd,
                   },
                 })
               }

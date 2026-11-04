@@ -160,7 +160,9 @@
     "editTitle": "Edytuj plik",
     "displayName": "Nazwa wyświetlana",
     "trimStart": "Przycięcie od (sekundy)",
-    "trimEnd": "Przycięcie do (sekundy, puste = koniec pliku)"
+    "trimEnd": "Przycięcie do (sekundy, puste = koniec pliku)",
+    "trimSection": "Przycinanie odtwarzania",
+    "trimEndPlaceholder": "Koniec pliku"
   },
   "users": {
     "title": "Użytkownicy",
@@ -175,7 +177,8 @@
     "created": "Utworzono",
     "createUser": "Utwórz użytkownika",
     "deleteTitle": "Usuń użytkownika",
-    "deleteDescription": "To konto użytkownika zostanie trwale usunięte."
+    "deleteDescription": "To konto użytkownika zostanie trwale usunięte.",
+    "you": "Ty"
   },
   "logs": {
     "title": "Logi",
@@ -189,12 +192,30 @@
     "builtin": "Wbudowane",
     "uploaded": "Przesłane pliki"
   },
+  "theme": {
+    "switchToLight": "Przełącz na jasny motyw",
+    "switchToDark": "Przełącz na ciemny motyw",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
+  "server": {
+    "unavailableTitle": "Serwer niedostępny",
+    "unavailableSubtitle": "Bell Manager",
+    "unavailableDescription": "Aplikacja nie może połączyć się z API. Upewnij się, że bell_manager_server działa, i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "loading": "Sprawdzanie połączenia…"
+  },
   "countdown": {
     "nextEvent": "Następne wydarzenie",
     "now": "Teraz"
   },
   "errors": {
     "genericTitle": "Coś poszło nie tak",
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
+    "forbidden": "Nie masz uprawnień do tej operacji.",
+    "conflict": "Ta operacja koliduje z istniejącymi danymi.",
+    "network": "Nie można połączyć się z serwerem. Sprawdź połączenie.",
     "loadFailed": "Nie udało się załadować danych.",
     "schedulerStatus": "Nie udało się załadować statusu harmonogramu",
     "loadMedia": "Nie udało się załadować mediów"
@@ -223,6 +244,7 @@
     "presetSaveFailed": "Nie udało się zapisać presetu",
     "presetDeleted": "Preset usunięty",
     "presetDeleteFailed": "Nie udało się usunąć presetu",
+    "presetDeleteAssigned": "Ten preset jest przypisany w harmonogramie tygodniowym i nie można go usunąć.",
     "userCreated": "Użytkownik utworzony",
     "userCreateFailed": "Nie udało się utworzyć użytkownika",
     "userUpdated": "Użytkownik zaktualizowany",

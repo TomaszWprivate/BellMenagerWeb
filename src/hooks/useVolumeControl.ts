@@ -6,15 +6,13 @@ import {
   useGetVolumeVolumeGet,
   useUpdateVolumeVolumePut,
 } from "@/api/generated";
-import type { VolumeResponse } from "@/api/generated/schemas";
-import { unwrapData } from "@/lib/api-helpers";
 import { toast } from "sonner";
 
 export function useVolumeControl() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const volumeQuery = useGetVolumeVolumeGet();
-  const volume = unwrapData<VolumeResponse>(volumeQuery.data)?.volume ?? 50;
+  const volume = volumeQuery.data?.volume ?? 50;
   const [dragVolume, setDragVolume] = useState<number | null>(null);
   const displayVolume = dragVolume ?? volume;
 

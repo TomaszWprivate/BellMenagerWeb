@@ -15,11 +15,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import type { PresetResponse, SchedulerStatusResponse, SoundsResponse } from "@/api/generated/schemas";
 import { useFormatters } from "@/hooks/useFormatters";
 import { useForcePlayback } from "@/hooks/useForcePlayback";
 import { useVolumeControl } from "@/hooks/useVolumeControl";
-import { unwrapData } from "@/lib/api-helpers";
 import { getPresetLessons, normalizeBreaks } from "@/lib/schedule";
 import { getSoundLabel } from "@/lib/sounds";
 
@@ -29,9 +27,9 @@ export function DashboardPage() {
   const { data, isLoading, isError, error, refetch } = useSchedulerStatusSchedulerStatusGet({
     query: { refetchInterval: 30000 },
   });
-  const status = unwrapData<SchedulerStatusResponse>(data);
+  const status = data;
   const presetsQuery = useListPresetsPresetsGet();
-  const presets = unwrapData<PresetResponse[]>(presetsQuery.data) ?? [];
+  const presets = presetsQuery.data ?? [];
   const {
     displayVolume,
     isUpdating: isUpdatingVolume,
@@ -40,7 +38,7 @@ export function DashboardPage() {
   } = useVolumeControl();
   const [testSound, setTestSound] = useState("default");
   const soundsQuery = useListSoundsSoundsGet();
-  const sounds = unwrapData<SoundsResponse>(soundsQuery.data);
+  const sounds = soundsQuery.data;
   const {
     dialogOpen,
     openDialog,

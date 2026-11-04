@@ -14,11 +14,12 @@ export default defineConfig({
       target: "src/api/generated",
       schemas: "src/api/generated/schemas",
       client: "react-query",
-      baseUrl: "/api/v1",
+      httpClient: "axios",
+      clean: true,
       override: {
         mutator: {
-          path: "./src/api/client.ts",
-          name: "customFetch",
+          path: "./src/api/mutator.ts",
+          name: "customInstance",
         },
       },
     },

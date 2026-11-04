@@ -10,6 +10,7 @@ import {
 import { loginAuthLoginPost, meAuthMeGet } from "@/api/generated";
 import type { UserResponse } from "@/api/generated/schemas";
 import { clearTokens, getAccessToken, isAuthenticated, setTokens } from "@/auth/authStorage";
+import { getApiErrorMessage } from "@/lib/errors";
 
 interface AuthContextValue {
   user: UserResponse | null;
@@ -31,10 +32,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null);
       return;
     }
-    const res = await meAuthMeGet();
-    if (res.status === 200) {
-      setUser(res.data);
-    } else {
+    try {
+      const profile = await meAuthMeGet();
+      setUser(profile);
+    } catch {
       clearTokens();
       setUser(null);
     }
@@ -50,14 +51,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void init();
   }, [refreshUser]);
 
-  const login = useCallback(async (username: string, password: string) => {
-    const res = await loginAuthLoginPost({ username, password });
-    if (res.status !== 200) {
-      throw new Error("Invalid username or password");
-    }
-    setTokens(res.data.access_token, res.data.refresh_token);
-    await refreshUser();
-  }, [refreshUser]);
+  const login = useCallback(
+    async (username: string, password: string) => {
+      try {
+        const tokens = await loginAuthLoginPost({ username, password });
+        setTokens(tokens.access_token, tokens.refresh_token);
+        await refreshUser();
+      } catch (error) {
+        throw new Error(getApiErrorMessage(error, "Invalid username or password"));
+      }
+    },
+    [refreshUser],
+  );
 
   const logout = useCallback(() => {
     clearTokens();
