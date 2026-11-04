@@ -1,0 +1,23 @@
+[Unit]
+Description=Bell Manager web UI (Vite preview)
+After=network-online.target bell-manager-server.service
+Wants=network-online.target bell-manager-server.service
+
+[Service]
+Type=simple
+User=bell-manager
+Group=bell-manager
+WorkingDirectory=/opt/bell-manager/web
+Environment=NODE_ENV=production
+EnvironmentFile=-/etc/bell-manager/web.env
+ExecStartPre=/usr/bin/test -f /opt/bell-manager/web/dist/index.html
+ExecStart=/usr/bin/npm run preview
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
