@@ -2226,6 +2226,25 @@
             "examples": [
               16
             ]
+          },
+          "current_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lesson",
+                  "break"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Period",
+            "description": "Current part of the school day: lesson, break, or null outside school hours.",
+            "examples": [
+              "break"
+            ]
           }
         },
         "type": "object",
@@ -2236,6 +2255,7 @@
         "title": "SchedulerStatusResponse",
         "examples": [
           {
+            "current_period": "break",
             "events_today": 16,
             "next_event_at": "2026-09-14T08:00:00",
             "next_event_description": "Lesson 1 start",
@@ -2661,7 +2681,7 @@
             "maximum": 100.0,
             "minimum": 0.0,
             "title": "Volume",
-            "description": "Current system playback volume (0–100).",
+            "description": "Current system playback volume (0\u2013100).",
             "examples": [
               75
             ]
@@ -2685,7 +2705,7 @@
             "maximum": 100.0,
             "minimum": 0.0,
             "title": "Volume",
-            "description": "Desired system playback volume (0–100).",
+            "description": "Desired system playback volume (0\u2013100).",
             "examples": [
               75
             ]

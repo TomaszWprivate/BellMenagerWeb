@@ -214,6 +214,10 @@
   opacity: 0.22;
 }
 
+.kiosk-heading {
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+}
+
 .gradient-blob {
   position: absolute;
   border-radius: 50%;

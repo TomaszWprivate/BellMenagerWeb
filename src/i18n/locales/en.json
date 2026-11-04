@@ -205,6 +205,12 @@
     "nextEvent": "Next event",
     "now": "Now"
   },
+  "kiosk": {
+    "lessonRemaining": "Time left until the end of the lesson:",
+    "breakRemaining": "Time left until the end of the break:",
+    "bellAt": "bell at {{time}}",
+    "noUpcomingEvents": "No upcoming bells"
+  },
   "errors": {
     "genericTitle": "Something went wrong",
     "generic": "Something went wrong. Please try again.",

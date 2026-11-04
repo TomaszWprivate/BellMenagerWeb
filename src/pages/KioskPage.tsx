@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { fetchSchedulerStatusPublic } from "@/api/publicClient";
 import { GradientBlobsBackground } from "@/components/GradientBlobsBackground";
-import { NextEventCountdown } from "@/components/NextEventCountdown";
+import { KioskCountdownDisplay } from "@/components/KioskCountdownDisplay";
 import { QueryState } from "@/components/QueryState";
 
 export function KioskPage() {
@@ -13,30 +13,34 @@ export function KioskPage() {
     refetchInterval: 30000,
   });
 
-  return (
-    <div className="relative flex min-h-screen select-none items-center justify-center overflow-hidden p-12">
-      <GradientBlobsBackground variant="kiosk" />
-      <div className="relative z-10 w-full max-w-5xl space-y-12 text-center">
-        <div className="space-y-4">
-          <h1 className="text-7xl font-semibold tracking-tight">{t("brand.name")}</h1>
-          <p className="text-5xl text-muted-foreground">{t("home.nextEvent")}</p>
-        </div>
+  const nextEventAt = status?.next_event_at;
+  const currentPeriod = status?.current_period;
+  const showCountdown =
+    !!nextEventAt &&
+    (currentPeriod === "lesson" || currentPeriod === "break");
 
+  return (
+    <div className="relative flex min-h-screen select-none flex-col overflow-hidden p-8 md:p-12">
+      <GradientBlobsBackground variant="kiosk" />
+      <div className="relative z-10 flex min-h-[calc(100vh-4rem)] w-full flex-col">
         <QueryState
           isLoading={isLoading}
           isError={isError}
           error={error}
           skeletonRows={3}
         >
-          {status?.next_event_at ? (
-            <NextEventCountdown
-              nextEventAt={status.next_event_at}
+          {showCountdown && nextEventAt && currentPeriod ? (
+            <KioskCountdownDisplay
+              nextEventAt={nextEventAt}
+              currentPeriod={currentPeriod}
               onExpired={() => refetch()}
-              size="kiosk"
-              className="border-2 text-center"
             />
           ) : (
-            <p className="text-5xl text-muted-foreground">{t("home.noUpcomingEvents")}</p>
+            <div className="flex flex-1 flex-col items-center justify-center text-center text-white">
+              <p className="text-4xl font-medium text-white/80 md:text-5xl">
+                {t("kiosk.noUpcomingEvents")}
+              </p>
+            </div>
           )}
         </QueryState>
       </div>

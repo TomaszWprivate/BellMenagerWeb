@@ -209,6 +209,12 @@
     "nextEvent": "Następne wydarzenie",
     "now": "Teraz"
   },
+  "kiosk": {
+    "lessonRemaining": "Do końca lekcji zostało:",
+    "breakRemaining": "Do końca przerwy zostało:",
+    "bellAt": "dzwonek o {{time}}",
+    "noUpcomingEvents": "Brak nadchodzących dzwonków"
+  },
   "errors": {
     "genericTitle": "Coś poszło nie tak",
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
